@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINEHOST</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090f1e;color:white;font-family:Arial}
+header{padding:22px;background:#151f35;color:#42e6a1;font-size:25px;font-weight:bold}
+main{max-width:800px;margin:auto;padding:20px}
+.card{background:#17243b;padding:22px;border-radius:15px;margin:18px 0;border:1px solid #344766}
+h1{font-size:28px}
+p{color:#aab6ca}
+input,select{width:100%;padding:14px;margin:10px 0;background:#0b1426;color:white;border:1px solid #40516b;border-radius:8px}
+button{padding:13px 20px;background:#36d69a;color:#071b14;border:0;border-radius:8px;font-weight:bold;margin:5px;cursor:pointer}
+.stop{background:#e85d70;color:white}
+#console{background:#080d16;padding:15px;border-radius:8px;color:#42e6a1;min-height:80px;overflow-wrap:anywhere}
+.status{font-size:22px;color:#42e6a1}
+</style>
+</head>
+<body>
+<header>⛏ MINEHOST</header>
+<main>
+<h1>Minecraft Server Hosting</h1>
+<p>Create and manage your Minecraft server.</p>
+
+<div class="card">
+<h2>Create Server</h2>
+<input id="name" placeholder="Server Name">
+<select id="version">
+<option>Java 1.21.4</option>
+<option>Java 1.21.5</option>
+<option>Java 1.21.8</option>
+</select>
+<select id="ram">
+<option>2 GB RAM</option>
+<option>4 GB RAM</option>
+<option>6 GB RAM</option>
+<option>8 GB RAM</option>
+</select>
+<button onclick="createServer()">Create Server</button>
+</div>
+
+<div class="card">
+<h2>Server Dashboard</h2>
+<p id="info">No server created</p>
+<p class="status" id="status">Offline</p>
+<button onclick="startServer()">▶ START</button>
+<button class="stop" onclick="stopServer()">■ STOP</button>
+</div>
+
+<div class="card">
+<h2>Console</h2>
+<div id="console">Welcome to MINEHOST...</div>
+</div>
+</main>
+
+<script>
+let server=null;
+function log(msg){
+document.getElementById("console").innerHTML+="<br>> "+msg;
+}
+function createServer(){
+let name=document.getElementById("name").value.trim();
+if(!name){alert("Enter server name");return;}
+server={
+name:name,
+version:document.getElementById("version").value,
+ram:document.getElementById("ram").value
+};
+document.getElementById("info").innerText=
+server.name+" | "+server.version+" | "+server.ram;
+log("Server configuration created");
+}
+function startServer(){
+if(!server){alert("Create server first");return;}
+document.getElementById("status").innerText="Demo Mode";
+log("Demo only: Hosting backend not connected");
+}
+function stopServer(){
+document.getElementById("status").innerText="Offline";
+log("Panel stopped");
+}
+</script>
+</body>
+</html>
